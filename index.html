@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230F766E'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>L</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="lock" class="lock" hidden>
+  <form id="lockForm" class="lock-card" autocomplete="on">
+    <div class="eyebrow">Productivity Dashboard</div>
+    <h1>Sign in</h1>
+    <input type="text" name="username" autocomplete="username" value="dashboard" hidden>
+    <label for="lockPw" class="sr-only">Password</label>
+    <input type="password" id="lockPw" name="password" autocomplete="current-password" placeholder="Password" required>
+    <label class="lock-remember"><input type="checkbox" id="lockRemember" checked> Remember on this device</label>
+    <button class="btn" id="lockSubmit">Unlock</button>
+  </form>
+  <p id="lockMsg" class="lock-msg" role="status"></p>
+</div>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="term"></div>
+      <h1 id="greeting">Hello</h1>
+      <div class="sub"><span id="dateLine"></span> · <span id="clock" class="mono"></span> · <span id="termStatus" class="term-status"></span></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="themeBtn" title="Theme">◐ <span id="themeLabel">Auto</span></button>
+      <button class="btn ghost" id="exportBtn" title="Download a backup of your data">Export</button>
+      <label class="btn ghost" title="Restore from a backup">Import<input type="file" id="importFile" accept="application/json" hidden></label>
+      <button class="btn ghost" id="lockBtn" title="Sign out on this device" hidden>Lock</button>
+      <button class="btn ghost danger" id="resetBtn" title="Clear browser data and reload from data.js">Reset</button>
+    </div>
+  </header>
+
+  <nav class="jump">
+    <a href="#today">Today</a><a href="#todos">Todos</a><a href="#tasks">Tasks</a><a href="#prep">Prep</a><a href="#study">Study</a><a href="#calendar">Calendar</a><a href="#week">Week</a>
+  </nav>
+
+  <!-- NOW + COUNTDOWN -->
+  <section class="hero">
+    <div class="card now" id="nowCard"></div>
+    <div class="countdowns" id="countdowns"></div>
+  </section>
+
+  <!-- MAIN GRID -->
+  <section class="grid3">
+    <div class="card" id="today">
+      <div class="card-h"><h2>Today</h2><span class="muted small" id="todayLabel"></span></div>
+      <ol class="timeline" id="todayList"></ol>
+    </div>
+
+    <div class="card" id="todos">
+      <div class="card-h">
+        <h2>Todos</h2>
+        <div class="seg" id="todoFilter">
+          <button data-f="active" class="on">Active</button><button data-f="all">All</button><button data-f="done">Done</button>
+        </div>
+      </div>
+      <form class="add" id="todoForm" autocomplete="off">
+        <input id="todoText" placeholder="Add a todo…  (press N)" required>
+        <div class="add-row">
+          <input type="date" id="todoDue" title="Due date">
+          <select id="todoPri" title="Priority"><option value="high">High</option><option value="med" selected>Med</option><option value="low">Low</option></select>
+          <input id="todoTag" placeholder="tag" list="tagList" class="tag-in">
+          <datalist id="tagList"></datalist>
+          <button class="btn">Add</button>
+        </div>
+      </form>
+      <ul class="todos" id="todoList"></ul>
+      <div class="card-f"><span class="muted small" id="todoCount"></span><button class="link" id="clearDone">Clear done</button></div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-h"><h2>Up next</h2><span class="muted small">deadlines &amp; events</span></div>
+        <ul class="upnext" id="upnext"></ul>
+      </div>
+      <div class="card notes">
+        <div class="card-h"><h2>Notes</h2><span class="muted small" id="notesSaved"></span></div>
+        <textarea id="notes" placeholder="Scratchpad — autosaves."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- TASK SCHEDULER -->
+  <section id="tasks">
+    <div class="sec-h"><h2>Schedule a task</h2><span class="muted small" id="taskSummary"></span></div>
+    <div class="task-wrap">
+      <form class="card task-form" id="taskForm" autocomplete="off">
+        <label>任务名<input id="tkTitle" placeholder="e.g. Swift app UI 打磨" required></label>
+        <div class="row2">
+          <label>预计时长 (h)<input type="number" id="tkHours" min="0.25" step="0.25" value="2" required></label>
+          <label>截止日期<input type="date" id="tkDue" required></label>
+        </div>
+        <div class="row2">
+          <label>放进哪种块
+            <select id="tkCat">
+              <option value="build">Build 块（早上）</option>
+              <option value="hw">作业块</option>
+              <option value="any">任意可用时间</option>
+            </select>
+          </label>
+          <label>优先级
+            <select id="tkPri"><option value="high">High</option><option value="med" selected>Med</option><option value="low">Low</option></select>
+          </label>
+        </div>
+        <div class="row2">
+          <label>单次最长
+            <select id="tkChunk"><option value="30">30 min</option><option value="60">1 h</option><option value="90" selected>1.5 h</option><option value="120">2 h</option><option value="180">3 h</option></select>
+          </label>
+          <label>最早开始<input type="date" id="tkStart"></label>
+        </div>
+        <label>备注<input id="tkNotes" placeholder="optional"></label>
+        <button class="btn">Fit into my schedule →</button>
+        <div class="task-result" id="taskResult"></div>
+        <p class="muted small hint">Tasks only go into the block type you choose (“任意” also uses 缓冲 and open gaps before 21:00). Meals, showers, sleep, Track, classes and 21:00 后自由时间 are never touched. Sessions are spread across days first. On days with no timetable (breaks, before classes start), 08:00–21:00 is open.</p>
+      </form>
+      <div class="card">
+        <div class="card-h"><h2>Scheduled tasks</h2><button class="btn ghost" id="reflowBtn" title="Re-place all unfinished sessions from now on">↻ Reschedule all</button></div>
+        <div id="taskList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREP -->
+  <section id="prep">
+    <div class="sec-h"><h2>Things to prepare</h2><button class="btn ghost" id="addPrepBtn">+ Checklist</button></div>
+    <form class="card add inline hidden" id="prepForm" autocomplete="off">
+      <input id="prepTitle" placeholder="Checklist name (e.g. Track meet @ Iowa)" required>
+      <input type="date" id="prepDue">
+      <button class="btn">Create</button>
+    </form>
+    <div class="prep-grid" id="prepGrid"></div>
+  </section>
+
+  <!-- STUDY -->
+  <section id="study">
+    <div class="sec-h"><h2>Self-study tracks</h2><span class="muted small" id="studySummary"></span></div>
+    <div class="card gantt" id="gantt"></div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="calendar">
+    <div class="sec-h">
+      <h2 id="calTitle"></h2>
+      <div class="cal-nav"><button class="btn ghost" id="calPrev">‹</button><button class="btn ghost" id="calToday">Today</button><button class="btn ghost" id="calNext">›</button></div>
+    </div>
+    <div class="cal-wrap">
+      <div class="card cal">
+        <div class="cal-dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend">
+          <span><i class="k-deadline"></i>Deadline</span><span><i class="k-comp"></i>Competition</span><span><i class="k-swift"></i>Swift</span>
+          <span><i class="k-long"></i>Pi515</span><span><i class="k-study"></i>Study</span><span><i class="k-personal"></i>Mine</span><span><i class="k-todo"></i>Todo due</span><span><i class="k-task"></i>Task session</span><span><i class="k-school"></i>School</span>
+        </div>
+      </div>
+      <aside class="card day-panel" id="dayPanel"></aside>
+    </div>
+  </section>
+
+  <!-- WEEK -->
+  <section id="week">
+    <div class="sec-h"><h2>Class-day timetable</h2><div class="seg" id="modeTabs"></div></div>
+    <div class="card">
+      <p class="muted small" id="weekNote" style="margin:0 0 10px"></p>
+      <div class="seg wide" id="weekTabs"></div>
+      <ol class="timeline cols" id="weekList"></ol>
+      <div class="kinds" id="kindLegend"></div>
+    </div>
+  </section>
+
+  <section class="card rules">
+    <h2>Rules I live by</h2>
+    <ul id="rules"></ul>
+  </section>
+
+  <footer class="muted small">Data lives in this browser (localStorage). Export regularly to back up. Edit <code>data.js</code> to change the base schedule.</footer>
+</div>
+
+<script src="boot.js"></script>
+</body>
+</html>

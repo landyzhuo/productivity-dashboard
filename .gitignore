@@ -1,0 +1,7 @@
+.DS_Store
+.claude/
+# The plan in plain text is never published; only data.enc.json is.
+data.js
+# Separate project with its own git repo
+personal-site/
+__pycache__/
