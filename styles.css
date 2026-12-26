@@ -179,7 +179,7 @@ input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px;cursor:poin
 .g-bar i{display:block;height:100%;background:var(--green);opacity:.55}
 .g-row.done .g-bar{background:var(--green);opacity:.4}
 .g-row.late .g-bar{border-color:var(--red);background:var(--red-bg)} .g-row.late .g-bar i{background:var(--red)}
-.g-today{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:2;pointer-events:none}
+.g-today{position:absolute;top:20px;bottom:0;width:2px;background:var(--red);z-index:2;pointer-events:none}
 .g-today::before{content:"today";position:absolute;bottom:-2px;left:4px;font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--red);font-weight:700}
 .g-status{font-size:10.5px;font-weight:700;padding:0 7px;border-radius:999px;white-space:nowrap}
 .st-active{background:var(--teal-bg);color:var(--teal)} .st-late{background:var(--red-bg);color:var(--red)} .st-up{background:var(--surface2);color:var(--muted)} .st-done{background:var(--green-bg);color:var(--green)}

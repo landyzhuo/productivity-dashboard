@@ -342,7 +342,12 @@ function renderStudy() {
   while (ymd(d) <= s1) {
     const k = ymd(d);
     if (k >= s0) ticks += `<span style="left:${pos(k)}%">${MONTHS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}</span>`;
-    else ticks += `<span style="left:0">${MONTHS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}</span>`;
+    else {
+      // Partial first month: if it is too short to fit its label, end the label just before the next month's
+      const next = ymd(new Date(d.getFullYear(), d.getMonth() + 1, 1));
+      const at = next <= s1 && pos(next) < 12 ? `right:calc(${100 - pos(next)}% + 8px)` : "left:0";
+      ticks += `<span style="${at}">${MONTHS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}</span>`;
+    }
     d.setMonth(d.getMonth() + 1);
   }
   let active = 0, doneN = 0, late = 0;
